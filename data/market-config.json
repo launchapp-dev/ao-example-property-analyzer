@@ -1,0 +1,72 @@
+{
+  "market_id": "austin-central",
+  "market_name": "Central Austin, TX",
+  "target_zip_codes": ["78701", "78702", "78703", "78704", "78705"],
+  "neighborhoods": [
+    {
+      "name": "East Austin",
+      "zip": "78702",
+      "median_price_per_sqft": 425,
+      "avg_days_on_market": 28,
+      "yoy_price_change_pct": 4.2,
+      "market_temperature": "warm",
+      "inventory_months": 2.8
+    },
+    {
+      "name": "South Congress",
+      "zip": "78704",
+      "median_price_per_sqft": 480,
+      "avg_days_on_market": 22,
+      "yoy_price_change_pct": 6.1,
+      "market_temperature": "hot",
+      "inventory_months": 1.9
+    },
+    {
+      "name": "Hyde Park / North Loop",
+      "zip": "78705",
+      "median_price_per_sqft": 395,
+      "avg_days_on_market": 35,
+      "yoy_price_change_pct": 2.8,
+      "market_temperature": "warm",
+      "inventory_months": 3.4
+    },
+    {
+      "name": "Clarksville / West Austin",
+      "zip": "78703",
+      "median_price_per_sqft": 620,
+      "avg_days_on_market": 18,
+      "yoy_price_change_pct": 7.4,
+      "market_temperature": "hot",
+      "inventory_months": 1.4
+    },
+    {
+      "name": "Downtown / Rainey Street",
+      "zip": "78701",
+      "median_price_per_sqft": 710,
+      "avg_days_on_market": 42,
+      "yoy_price_change_pct": 1.2,
+      "market_temperature": "balanced",
+      "inventory_months": 4.1
+    }
+  ],
+  "neighborhood_scores": {
+    "78701": { "schools": 7, "walkability": 9, "transit": 8, "safety": 7, "overall": 7.8 },
+    "78702": { "schools": 7, "walkability": 8, "transit": 7, "safety": 7, "overall": 7.3 },
+    "78703": { "schools": 9, "walkability": 8, "transit": 6, "safety": 9, "overall": 8.2 },
+    "78704": { "schools": 8, "walkability": 8, "transit": 7, "safety": 8, "overall": 7.9 },
+    "78705": { "schools": 8, "walkability": 7, "transit": 7, "safety": 8, "overall": 7.6 }
+  },
+  "land_value_per_sqft": {
+    "78701": 185,
+    "78702": 95,
+    "78703": 210,
+    "78704": 130,
+    "78705": 85
+  },
+  "rental_rates": {
+    "single-family": { "base_per_sqft_month": 1.18, "min": 2200, "max": 9500 },
+    "multi-family": { "base_per_sqft_month": 1.32, "min": 1400, "max": 4200 },
+    "townhouse": { "base_per_sqft_month": 1.22, "min": 1800, "max": 5800 },
+    "condo": { "base_per_sqft_month": 1.45, "min": 1600, "max": 6000 }
+  }
+}

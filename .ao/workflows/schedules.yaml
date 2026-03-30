@@ -1,0 +1,10 @@
+schedules:
+  - id: daily-scan
+    cron: "0 8 * * 1-5"
+    workflow_ref: daily-market-scan
+    enabled: true
+
+  - id: weekly-revalue
+    cron: "0 9 * * 1"
+    workflow_ref: comp-refresh
+    enabled: true

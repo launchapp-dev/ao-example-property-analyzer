@@ -1,0 +1,57 @@
+{
+  "investor_profile": {
+    "name": "Default Investor",
+    "strategy": "buy-and-hold",
+    "target_returns": {
+      "min_cap_rate": 0.055,
+      "min_cash_on_cash": 0.07,
+      "min_gross_yield": 0.08
+    },
+    "financing": {
+      "down_payment_pct": 0.25,
+      "interest_rate": 0.07,
+      "loan_term_years": 30
+    }
+  },
+  "market_criteria": {
+    "target_zip_codes": ["78701", "78702", "78703", "78704", "78705"],
+    "property_types": ["single-family", "multi-family", "townhouse"],
+    "price_range": {
+      "min": 300000,
+      "max": 1200000
+    },
+    "size_range": {
+      "min_sqft": 1000,
+      "max_sqft": 4500
+    },
+    "max_days_on_market": 180,
+    "min_year_built": 1970
+  },
+  "deal_thresholds": {
+    "buy": {
+      "min_discount_to_value_pct": 8.0,
+      "min_neighborhood_score": 6.5,
+      "min_cap_rate": 0.055
+    },
+    "watch": {
+      "min_discount_to_value_pct": 0.0,
+      "min_neighborhood_score": 6.0,
+      "min_cap_rate": 0.045
+    }
+  },
+  "expense_assumptions": {
+    "vacancy_rate": 0.06,
+    "operating_expense_ratio": 0.40,
+    "annual_maintenance_pct_of_value": 0.01,
+    "property_tax_rate": 0.022,
+    "insurance_annual": 2400
+  },
+  "comp_selection": {
+    "max_age_days": 180,
+    "max_distance_miles": 0.5,
+    "size_tolerance_pct": 0.20,
+    "age_tolerance_years": 10,
+    "min_comps": 4,
+    "preferred_comps": 6
+  }
+}

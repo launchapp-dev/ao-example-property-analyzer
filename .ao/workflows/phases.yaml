@@ -1,0 +1,341 @@
+phases:
+  # ─── analyze-property workflow phases ───────────────────────────────────────
+
+  scan-listings:
+    mode: agent
+    agent: listing-scout
+    directive: |
+      Scan property listings and extract structured data for investment analysis.
+
+      Steps:
+      1. Read data/market-config.json to understand the target market criteria
+      2. Read data/sample-listings.json to get the available property listings
+      3. Filter listings that match the criteria: zip codes, price range, property type
+      4. For each qualifying listing, compute: price_per_sqft, days_on_market_category
+      5. Flag notable listings: price drops (check if price_history shows a reduction),
+         fresh listings (listed within last 7 days), stale listings (DOM > 60)
+      6. Rank the filtered listings by investment potential score
+      7. Write output to output/scans/scan-YYYY-MM-DD.json
+
+      The output must be valid JSON with: scan_date, market, total_scanned,
+      passed_filter, listings (array), flags (array of notable property_ids with reason).
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  analyze-market:
+    mode: agent
+    agent: market-analyst
+    directive: |
+      Perform comprehensive market analysis for the subject properties from today's scan.
+
+      Steps:
+      1. Read the latest scan file from output/scans/ (most recent scan-*.json)
+      2. Read data/sample-comps.json for comparable sales data
+      3. Read data/market-config.json for market area parameters
+      4. For each property in the scan (focus on flagged/high-potential first):
+         a. Select 5-8 comparable sales: same type, within ±20% sqft, within ±10 years age
+         b. Apply adjustments for each comp vs. subject property
+         c. Calculate adjusted sale price for each comp
+      5. Compute market metrics: median $/sqft, avg DOM, months inventory, YoY change
+      6. Score neighborhood: schools, walkability, transit, safety (1-10 each)
+      7. Classify market temperature based on months of inventory
+      8. Write output to output/scans/market-analysis-<property_id>.json for each property
+
+      Prioritize the top 3 properties by investment potential for full analysis.
+      Use sequential-thinking for the comp adjustment methodology.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  estimate-value:
+    mode: agent
+    agent: valuation-engine
+    directive: |
+      Estimate fair market value for each analyzed property using three approaches.
+
+      Steps:
+      1. Read all market-analysis-*.json files from output/scans/
+      2. For each property with a market analysis:
+         a. SALES COMPARISON: weight adjusted comp values, calculate range and point estimate
+         b. INCOME APPROACH: estimate rent at $1.15/sqft/month, calculate NOI and cap rate value
+            - Use 6% vacancy, 40% expense ratio
+            - Apply target cap rate from config/analysis-criteria.json
+         c. COST APPROACH: land value + replacement cost - depreciation
+            - Replacement cost: $195/sqft adjusted for year_built
+            - Depreciation: (current_year - year_built) / 60 × replacement_cost
+      3. Reconcile: 50% sales comparison + 35% income + 15% cost
+      4. Set confidence interval: ±8% if 6+ comps, ±12% if 4-5 comps, ±18% if <4 comps
+      5. Write output to output/scans/valuation-<property_id>.json
+
+      Use sequential-thinking for the reconciliation step.
+      All values must be concrete numbers, no ranges except for the confidence interval.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  investment-decision:
+    mode: agent
+    agent: investment-advisor
+    directive: |
+      Make buy/pass/watch investment decisions for each valued property.
+
+      Steps:
+      1. Read all valuation-*.json files from output/scans/
+      2. Read the corresponding market-analysis-*.json for each property
+      3. Read config/analysis-criteria.json for investor criteria
+      4. For each property, apply the investment decision framework:
+         - Calculate price gap: (fair_value - listing_price) / listing_price × 100
+         - Compare cap rate to minimum in criteria
+         - Assess market temperature and trend
+         - Review neighborhood scores
+         - Consider DOM signal
+      5. Assign verdict: buy, pass, or watch
+      6. For each decision, produce structured JSON output with all required fields
+
+      Use sequential-thinking to structure your analysis before deciding.
+      Output a single JSON file to output/scans/decisions-YYYY-MM-DD.json containing
+      an array of investment decisions, one per property.
+
+      Decision contract per property:
+      {
+        "verdict": "buy | pass | watch",
+        "reasoning": "string",
+        "confidence": "high | medium | low",
+        "fair_value_estimate": number,
+        "listing_price": number,
+        "price_gap_pct": number,
+        "key_risks": ["string"],
+        "key_strengths": ["string"],
+        "watch_trigger": "string (only if verdict is watch)"
+      }
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields:
+        - verdict
+        - reasoning
+        - confidence
+
+  generate-report:
+    mode: agent
+    agent: report-writer
+    directive: |
+      Generate a polished investment analysis report for the highest-priority property.
+
+      Steps:
+      1. Read output/scans/decisions-*.json to find the most recent decisions file
+      2. Select the property with "buy" verdict first, then "watch", then "pass"
+         (write the most actionable report first)
+      3. Read all analysis files for that property:
+         - output/scans/scan-*.json (find the listing for this property_id)
+         - output/scans/market-analysis-<property_id>.json
+         - output/scans/valuation-<property_id>.json
+         - output/scans/decisions-*.json (find this property's decision)
+      4. Read config/report-template.md for the report structure
+      5. Generate a complete, professional report
+      6. Write to output/reports/<property_id>-report-YYYY-MM-DD.md
+
+      The report must include ALL required sections. No section can be skipped.
+      Use real numbers from the analysis — no approximations or made-up figures.
+      Format tables using Markdown pipe syntax. Bold the verdict in the executive summary.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  review-report:
+    mode: agent
+    agent: quality-reviewer
+    directive: |
+      Review the generated investment report for accuracy, completeness, and methodology.
+
+      Steps:
+      1. Find the most recently generated report in output/reports/
+      2. Find all corresponding data files (scan, market analysis, valuation, decision)
+      3. Verify data accuracy:
+         - Cross-check every number in the report against source data
+         - Verify all calculations (cap rate, price gap %, cash-on-cash return)
+         - Check for internal contradictions
+      4. Check completeness:
+         - All 9 sections present?
+         - At least 4 comps in the table?
+         - All three valuation approaches documented?
+         - At least 3 risk factors and 3 opportunity factors?
+      5. Assess methodology:
+         - Are adjustments reasonable (each <10% of comp price)?
+         - Is vacancy/expense assumption defensible?
+         - Does verdict match the quantitative evidence?
+
+      Output a structured review decision:
+      {
+        "verdict": "approve | rework | fail",
+        "reasoning": "string",
+        "issues": ["specific issue 1", "specific issue 2"],
+        "methodology_sound": boolean,
+        "data_complete": boolean
+      }
+
+      Be rigorous. Approve only reports that are genuinely accurate and complete.
+      List every specific issue for rework — report-writer needs actionable feedback.
+    capabilities:
+      mutates_state: false
+      writes_files: false
+    decision_contract:
+      required_fields:
+        - verdict
+        - reasoning
+        - issues
+        - methodology_sound
+        - data_complete
+
+  # ─── daily-market-scan workflow phases ──────────────────────────────────────
+
+  detect-changes:
+    mode: command
+    command:
+      program: bash
+      args:
+        - "-c"
+        - "scripts/detect-changes.sh output/scans"
+      cwd_mode: project_root
+      timeout_secs: 60
+    directive: |
+      Run the detect-changes.sh script to diff today's scan against yesterday's.
+      The script outputs a changes summary to output/alerts/changes-YYYY-MM-DD.json.
+
+  quick-assess:
+    mode: agent
+    agent: market-analyst
+    directive: |
+      Rapidly assess the flagged properties from today's change detection.
+
+      Steps:
+      1. Read the latest changes file from output/alerts/changes-*.json
+      2. For each flagged property (price drops, new listings, back on market):
+         a. Pull comparable data from data/sample-comps.json
+         b. Run abbreviated market analysis — focus on value vs. listing price
+         c. Note the specific change trigger (price drop %, new to market, extended DOM)
+      3. Produce a quick-assess-<date>.json in output/alerts/ with:
+         - property_id, address, change_type, change_magnitude
+         - quick_value_estimate (no need for full 3-approach valuation)
+         - preliminary_signal: "strong buy", "potential opportunity", "monitor", "skip"
+         - reasoning (2-3 sentences max per property)
+
+      This is a quick scan, not a full analysis. Prioritize speed. Flag anything interesting
+      for the investment advisor to review. Don't overthink it.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  alert-decision:
+    mode: agent
+    agent: investment-advisor
+    directive: |
+      Review the quick assessments and decide which properties warrant full analysis.
+
+      Steps:
+      1. Read the latest quick-assess-*.json from output/alerts/
+      2. For each property, evaluate:
+         - How significant is the change? (price drop >5% is meaningful)
+         - How does preliminary signal look?
+         - Does this fit our investment criteria?
+      3. Classify each property:
+         - "analyze": send to full analyze-property workflow immediately
+         - "watch": add to watchlist, monitor next 2 weeks
+         - "skip": not interesting at this time
+
+      Output decision JSON:
+      {
+        "verdict": "analyze | watch | skip",
+        "reasoning": "string",
+        "flagged_properties": ["property_id1", "property_id2"]
+      }
+
+      "flagged_properties" = properties that should trigger full analysis.
+      If verdict is "watch" or "skip", flagged_properties can be empty.
+      If any property is truly compelling, verdict must be "analyze".
+    capabilities:
+      mutates_state: false
+      writes_files: false
+    decision_contract:
+      required_fields:
+        - verdict
+        - reasoning
+        - flagged_properties
+
+  # ─── comp-refresh workflow phases ────────────────────────────────────────────
+
+  refresh-comps:
+    mode: agent
+    agent: market-analyst
+    directive: |
+      Update comparable sales data for all properties in our tracked list.
+
+      Steps:
+      1. Read data/sample-comps.json — current comps database
+      2. Read output/reports/ to find all properties we've previously analyzed
+      3. For each tracked property:
+         a. Check if any comps have closed since last analysis (look at dates)
+         b. Identify any new comps that should be added
+         c. Flag comps that are now too old (>180 days) for removal
+      4. Update the market metrics: recalculate median $/sqft, DOM, inventory
+      5. Write a comp-refresh-<date>.json to output/scans/ showing:
+         - Which comps are new, updated, expired
+         - Updated market metrics
+         - Properties that may need revaluation (market shifted >3%)
+
+      This is a weekly maintenance task. Be thorough but focused on meaningful changes.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  revalue:
+    mode: agent
+    agent: valuation-engine
+    directive: |
+      Re-estimate values for tracked properties using the refreshed comp data.
+
+      Steps:
+      1. Read output/scans/comp-refresh-*.json (latest refresh)
+      2. For properties flagged as needing revaluation:
+         a. Re-run the three-approach valuation with updated comps
+         b. Compare new fair value estimate to previous estimate
+         c. Calculate value change: (new_value - old_value) / old_value × 100
+      3. Write updated valuations to output/scans/valuation-<property_id>-updated.json
+      4. Also write a revalue-summary-<date>.json showing:
+         - All properties revalued
+         - Old vs. new fair value estimates
+         - Percentage change in value
+         - Properties where value has moved meaningfully (>3%)
+
+      Flag any properties where value has increased significantly (new buy opportunity)
+      or decreased significantly (risk if already bought or watching).
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  generate-update:
+    mode: agent
+    agent: report-writer
+    directive: |
+      Generate a delta report showing how property values have changed since last analysis.
+
+      Steps:
+      1. Read output/scans/revalue-summary-*.json (latest)
+      2. For each revalued property:
+         a. Find the original report in output/reports/
+         b. Compare original vs. updated metrics
+      3. Generate a market-update-<date>.md report in output/reports/ that includes:
+         - Executive summary: market moving up/down/flat, key drivers
+         - Property value changes table: property, original value, new value, change %
+         - Any verdict changes: properties that moved from watch→buy or buy→pass
+         - Market conditions update: current temperature, trend, inventory
+         - Action items: which properties to act on now, which to reconsider
+
+      This is a periodic update report, not a full property analysis.
+      Keep it concise — investors need the delta, not a repetition of prior analysis.
+      Format: executive summary (1 paragraph) + 2-3 tables + action items list.
+    capabilities:
+      mutates_state: true
+      writes_files: true

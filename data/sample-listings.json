@@ -1,0 +1,224 @@
+{
+  "source": "sample-data",
+  "retrieved_at": "2026-03-28T08:00:00Z",
+  "listings": [
+    {
+      "property_id": "ATX-2026-001",
+      "address": "1847 E 6th St, Austin, TX 78702",
+      "zip": "78702",
+      "listing_price": 685000,
+      "bedrooms": 3,
+      "bathrooms": 2.5,
+      "sqft": 1820,
+      "lot_size_sqft": 5200,
+      "year_built": 2018,
+      "property_type": "single-family",
+      "listing_date": "2026-03-21",
+      "days_on_market": 7,
+      "price_per_sqft": 376,
+      "source": "MLS",
+      "url": "https://example.com/listing/ATX-2026-001",
+      "price_history": [
+        { "date": "2026-03-21", "price": 685000 }
+      ],
+      "notes": "Fully renovated 2018 build, open concept, quartz counters, walking distance to East Austin restaurants"
+    },
+    {
+      "property_id": "ATX-2026-002",
+      "address": "3012 S Congress Ave #4, Austin, TX 78704",
+      "zip": "78704",
+      "listing_price": 545000,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "sqft": 1240,
+      "lot_size_sqft": 0,
+      "year_built": 2020,
+      "property_type": "condo",
+      "listing_date": "2026-02-14",
+      "days_on_market": 42,
+      "price_per_sqft": 440,
+      "source": "MLS",
+      "url": "https://example.com/listing/ATX-2026-002",
+      "price_history": [
+        { "date": "2026-02-14", "price": 579000 },
+        { "date": "2026-03-01", "price": 559000 },
+        { "date": "2026-03-15", "price": 545000 }
+      ],
+      "notes": "Two price drops. Rooftop deck access, 1 parking, HOA $380/mo. Owner relocating."
+    },
+    {
+      "property_id": "ATX-2026-003",
+      "address": "2218 Shoal Creek Blvd, Austin, TX 78705",
+      "zip": "78705",
+      "listing_price": 895000,
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "sqft": 2650,
+      "lot_size_sqft": 8400,
+      "year_built": 1985,
+      "property_type": "single-family",
+      "listing_date": "2026-01-08",
+      "days_on_market": 79,
+      "price_per_sqft": 338,
+      "source": "MLS",
+      "url": "https://example.com/listing/ATX-2026-003",
+      "price_history": [
+        { "date": "2026-01-08", "price": 975000 },
+        { "date": "2026-02-10", "price": 935000 },
+        { "date": "2026-03-01", "price": 895000 }
+      ],
+      "notes": "Two reductions. Hyde Park location. Original owner. HVAC 2019, roof 2021. Kitchen original."
+    },
+    {
+      "property_id": "ATX-2026-004",
+      "address": "406 W Lynn St, Austin, TX 78703",
+      "zip": "78703",
+      "listing_price": 1150000,
+      "bedrooms": 4,
+      "bathrooms": 3.5,
+      "sqft": 2100,
+      "lot_size_sqft": 6800,
+      "year_built": 2015,
+      "property_type": "single-family",
+      "listing_date": "2026-03-25",
+      "days_on_market": 3,
+      "price_per_sqft": 548,
+      "source": "MLS",
+      "url": "https://example.com/listing/ATX-2026-004",
+      "price_history": [
+        { "date": "2026-03-25", "price": 1150000 }
+      ],
+      "notes": "New listing. Clarksville, walkable to restaurants and Whole Foods. High-end finishes throughout."
+    },
+    {
+      "property_id": "ATX-2026-005",
+      "address": "1122 Holly St, Austin, TX 78702",
+      "zip": "78702",
+      "listing_price": 980000,
+      "bedrooms": 0,
+      "bathrooms": 0,
+      "sqft": 3200,
+      "lot_size_sqft": 7500,
+      "year_built": 2019,
+      "property_type": "multi-family",
+      "listing_date": "2026-03-10",
+      "days_on_market": 18,
+      "price_per_sqft": 306,
+      "source": "MLS",
+      "url": "https://example.com/listing/ATX-2026-005",
+      "price_history": [
+        { "date": "2026-03-10", "price": 980000 }
+      ],
+      "notes": "Duplex + ADU. Two 2BD/2BA units + studio ADU. All units currently rented. Total gross rent $7,800/mo."
+    },
+    {
+      "property_id": "ATX-2026-006",
+      "address": "4421 Avenue F, Austin, TX 78751",
+      "zip": "78751",
+      "listing_price": 625000,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "sqft": 1680,
+      "lot_size_sqft": 6200,
+      "year_built": 1952,
+      "property_type": "single-family",
+      "listing_date": "2026-02-28",
+      "days_on_market": 28,
+      "price_per_sqft": 372,
+      "source": "MLS",
+      "url": "https://example.com/listing/ATX-2026-006",
+      "price_history": [
+        { "date": "2026-02-28", "price": 649000 },
+        { "date": "2026-03-20", "price": 625000 }
+      ],
+      "notes": "Hyde Park area, 1952 bungalow. One price reduction. Updated kitchen and baths, original hardwood floors."
+    },
+    {
+      "property_id": "ATX-2026-007",
+      "address": "2805 E Cesar Chavez St, Austin, TX 78702",
+      "zip": "78702",
+      "listing_price": 750000,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "sqft": 1950,
+      "lot_size_sqft": 5800,
+      "year_built": 2016,
+      "property_type": "single-family",
+      "listing_date": "2026-03-05",
+      "days_on_market": 23,
+      "price_per_sqft": 385,
+      "source": "MLS",
+      "url": "https://example.com/listing/ATX-2026-007",
+      "price_history": [
+        { "date": "2026-03-05", "price": 750000 }
+      ],
+      "notes": "East Austin 2016 build. No price changes. Excellent location, solar panels, EV charger."
+    },
+    {
+      "property_id": "ATX-2026-008",
+      "address": "1523 Barton Springs Rd #12, Austin, TX 78704",
+      "zip": "78704",
+      "listing_price": 479000,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "sqft": 920,
+      "lot_size_sqft": 0,
+      "year_built": 2022,
+      "property_type": "condo",
+      "listing_date": "2026-03-18",
+      "days_on_market": 10,
+      "price_per_sqft": 521,
+      "source": "MLS",
+      "url": "https://example.com/listing/ATX-2026-008",
+      "price_history": [
+        { "date": "2026-03-18", "price": 479000 }
+      ],
+      "notes": "New development. Zilker area, pool, gym. HOA $425/mo. Barton Creek access nearby."
+    },
+    {
+      "property_id": "ATX-2026-009",
+      "address": "3801 Duval St, Austin, TX 78751",
+      "zip": "78751",
+      "listing_price": 875000,
+      "bedrooms": 5,
+      "bathrooms": 3,
+      "sqft": 2820,
+      "lot_size_sqft": 9100,
+      "year_built": 1941,
+      "property_type": "single-family",
+      "listing_date": "2025-12-02",
+      "days_on_market": 118,
+      "price_per_sqft": 310,
+      "source": "MLS",
+      "url": "https://example.com/listing/ATX-2026-009",
+      "price_history": [
+        { "date": "2025-12-02", "price": 995000 },
+        { "date": "2026-01-15", "price": 950000 },
+        { "date": "2026-02-20", "price": 910000 },
+        { "date": "2026-03-10", "price": 875000 }
+      ],
+      "notes": "Hyde Park. Four price reductions total. Original 1941 construction with additions. Large lot with mature trees. Motivated seller."
+    },
+    {
+      "property_id": "ATX-2026-010",
+      "address": "712 E 53rd St, Austin, TX 78751",
+      "zip": "78751",
+      "listing_price": 565000,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "sqft": 1580,
+      "lot_size_sqft": 6600,
+      "year_built": 1978,
+      "property_type": "single-family",
+      "listing_date": "2026-03-22",
+      "days_on_market": 6,
+      "price_per_sqft": 358,
+      "source": "MLS",
+      "url": "https://example.com/listing/ATX-2026-010",
+      "price_history": [
+        { "date": "2026-03-22", "price": 565000 }
+      ],
+      "notes": "Hyde Park fringe. New listing, priced aggressively per agent. Fully renovated 2024. New roof, HVAC, electrical."
+    }
+  ]
+}

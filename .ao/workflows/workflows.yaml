@@ -1,0 +1,56 @@
+default_workflow_ref: analyze-property
+
+workflows:
+  - id: analyze-property
+    name: "Full Property Investment Analysis"
+    description: |
+      Complete end-to-end investment analysis pipeline: scan listings, analyze market
+      comparables, estimate fair value, make investment decision, generate report, review.
+      Includes quality gate with rework loop and full restart on fundamental failures.
+    phases:
+      - scan-listings
+      - analyze-market
+      - estimate-value
+      - investment-decision
+      - generate-report
+      - review-report:
+          on_verdict:
+            rework:
+              target: generate-report
+            fail:
+              target: analyze-market
+          max_rework_attempts: 3
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  - id: daily-market-scan
+    name: "Daily Market Scan"
+    description: |
+      Weekday morning pipeline: scan for new and changed listings, diff against previous
+      scan, rapid-assess flagged properties, decide which warrant full analysis.
+      Fast and automated — designed to run every weekday morning unattended.
+    phases:
+      - scan-listings
+      - detect-changes
+      - quick-assess
+      - alert-decision:
+          on_verdict:
+            analyze:
+              target: scan-listings
+          max_rework_attempts: 1
+
+  - id: comp-refresh
+    name: "Weekly Comp Refresh"
+    description: |
+      Monday morning maintenance: refresh comparable sales data, re-estimate values
+      for all tracked properties, generate delta report showing value movements.
+      Keeps our analysis current without running full pipelines unnecessarily.
+    phases:
+      - refresh-comps
+      - revalue
+      - generate-update
